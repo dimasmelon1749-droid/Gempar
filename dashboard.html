@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Dashboard Aesthetic</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: 'Poppins', sans-serif;
+        background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+        overflow-x: hidden;
+        animation: fadeIn 0.8s ease;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+
+    .container {
+        width: 100%;
+        padding: 25px;
+        text-align: center;
+    }
+
+    .card {
+        background: white;
+        padding: 20px;
+        margin: 20px auto;
+        width: 80%;
+        max-width: 350px;
+        border-radius: 20px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        cursor: pointer;
+        transition: 0.3s;
+        animation: slideUp 0.8s ease;
+    }
+
+    .card:hover {
+        transform: scale(1.06);
+    }
+
+    @keyframes slideUp {
+        from { opacity: 0; transform: translateY(25px); }
+        to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .hidden {
+        display: none;
+    }
+
+    .page {
+        padding: 20px;
+        text-align: center;
+        animation: fadeIn 0.5s ease;
+    }
+
+    .btn-kembali {
+        margin-top: 20px;
+        background: #ee9ca7;
+        border: none;
+        padding: 12px 25px;
+        color: white;
+        border-radius: 12px;
+        cursor: pointer;
+        font-size: 15px;
+        transition: 0.3s;
+    }
+
+    .btn-kembali:hover {
+        background: #d76c86;
+    }
+
+    .logout {
+        margin-top: 40px;
+        background: #ff5757;
+        padding: 12px 20px;
+        color: white;
+        border-radius: 50px;
+        font-size: 17px;
+        cursor: pointer;
+        border: none;
+        width: 160px;
+        transition: 0.3s;
+    }
+
+    .logout:hover {
+        background: #d13a3a;
+        transform: scale(1.05);
+    }
+
+    /* ==========================================
+       STYLING SOSIAL MEDIA IKON (FIXED)
+    ========================================== */
+    .social-icons {
+        display: flex;
+        gap: 18px;
+        justify-content: center;
+        margin: 15px 0;
+    }
+
+    .icon {
+        width: 65px;
+        height: 65px;
+        border-radius: 15px;
+        object-fit: cover;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        transition: 0.3s;
+    }
+
+    .icon:hover {
+        transform: scale(1.14);
+    }
+
+</style>
+</head>
+<body>
+
+<div class="container" id="home">
+    <h2 style="color:white; font-size:28px;">Dashboard Data Diri</h2>
+
+    <div class="card" onclick="openPage('dataDiri')">Data Diri</div>
+    <div class="card" onclick="openPage('pendidikan')">Pendidikan</div>
+    <div class="card" onclick="openPage('sosialMedia')">Sosial Media</div>
+  
+
+    <button class="logout" onclick="logout()">Logout</button>
+</div>
+
+<!-- ========================== PAGE DATA DIRI ============================= -->
+<div class="page hidden" id="dataDiri">
+    <h2>Data Diri</h2>
+    <p>Nama: GEMPAR PANGESTU</p>
+    <p>Ttl: JOMBANG, 13 JUNI 2008</p>
+    <p>Umur: 17 TAHUN</p>
+    <p>Alamat: KARANGAN, BARENG, JOMBANG</p>
+
+    <button class="btn-kembali" onclick="back()">Kembali</button>
+</div>
+
+<!-- ========================== PAGE PENDIDIKAN ============================= -->
+<div class="page hidden" id="pendidikan">
+    <h2>Pendidikan</h2>
+    <p>Jenjang: SMK</p>
+    <p>Sekolah: SMK MA'ARIF NGORO</p>
+    <p>Jurusan: TEKNIK JARINGAN KOMPUTER DAN TELEKOMUNIKASI (TJKT)</p>
+
+    <button class="btn-kembali" onclick="back()">Kembali</button>
+</div>
+
+<!-- ========================== PAGE SOSIAL MEDIA ============================= -->
+<div class="page hidden" id="sosialMedia">
+    <h2>Sosial Media</h2>
+
+    <div class="social-icons">
+        <a href="https://www.instagram.com/gempooo_16?igsh=MWliYWF0dG9rb2U3bQ==" target="_blank">
+            <img src="gambarig.jpg" class="icon">
+        </a>
+
+        <a href="https://www.tiktok.com/@gempooooooo?_r=1&_d=eh7g285gcm973m&sec_uid=MS4wLjABAAAAW0tcYd0mHFEK44xa_HMu_7_djvfp8Q0RcCSOCr4clvdOrsQXNBsyOWUVovL2HIjo&share_author_id=7064773054229333018&sharer_language=id&source=h5_t&u_code=e08fb3igid9ec7&timestamp=1764223462&user_id=7064773054229333018&sec_user_id=MS4wLjABAAAAW0tcYd0mHFEK44xa_HMu_7_djvfp8Q0RcCSOCr4clvdOrsQXNBsyOWUVovL2HIjo&item_author_type=1&utm_source=copy&utm_campaign=client_share&utm_medium=android&share_iid=7574863147355326224&share_link_id=2ce2b136-1609-421a-8b65-13e0a19e13a7&share_app_id=1180&ugbiz_name=ACCOUNT&ug_btm=b8727%2Cb7360&social_share_type=5&enable_checksum=1" target="_blank">
+            <img src="gambartiktok.jpg" class="icon">
+        </a>
+
+        <a href="https://wa.me/qr/CJNP3460F7MPP1" target="_blank">
+            <img src="gambarwa.jpg" class="icon">
+        </a>
+    </div>
+
+    <button class="btn-kembali" onclick="back()">Kembali</button>
+</div>
+
+<!-- ========================== PAGE PLAYLIST ============================= -->
+
+
+<!-- ========================== SCRIPT ============================= -->
+<script>
+function openPage(page) {
+    document.getElementById("home").classList.add("hidden");
+    document.getElementById(page).classList.remove("hidden");
+}
+
+function back() {
+    document.querySelectorAll(".page").forEach(p => p.classList.add("hidden"));
+    document.getElementById("home").classList.remove("hidden");
+}
+
+function logout(){
+    window.location = 'index.html';
+}
+</script>
+
+</body>
+</html>
